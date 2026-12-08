@@ -1,0 +1,32 @@
+Bundled font licenses
+=====================
+
+ming-subset.woff2  — subset of Noto Serif TC
+hei-subset.woff2   — subset of Noto Sans TC
+  Copyright 2014-2021 Adobe (http://www.adobe.com), with Reserved Font Name 'Source'.
+  Copyright 2010-2021 Google LLC, with Reserved Font Name 'Noto'.
+  Licensed under the SIL Open Font License, Version 1.1 — see OFL.txt.
+  Subsetting performed for web embedding; unmodified license terms apply.
+
+caslon.ttf, caslon_i.ttf — Libre Caslon Text
+caslon_sc.ttf            — Libre Caslon Display
+  Copyright (c) 2012, Pablo Impallari (www.impallari.com), with Reserved Font Name Libre Caslon.
+  SIL Open Font License, Version 1.1 — see OFL.txt.
+
+anton.ttf — Anton
+  Copyright (c) 2011, Vernon Adams (vern@newtypography.co.uk), with Reserved Font Name Anton.
+  SIL Open Font License, Version 1.1 — see OFL.txt.
+
+elite.ttf — Special Elite
+  Copyright (c) 2010, Astigmatic (www.astigmatic.com).
+  Apache License, Version 2.0 — see APACHE-2.0.txt.
+
+marker.ttf — Permanent Marker
+  Copyright (c) 2010, Font Diner (www.fontdiner.com).
+  Apache License, Version 2.0 — see APACHE-2.0.txt.
+
+Map data
+========
+Coastline, parish boundaries and heritage-site coordinates derived from
+OpenStreetMap © OpenStreetMap contributors, licensed ODbL 1.0.
+https://www.openstreetmap.org/copyright

@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>澳門歷史城區 · 紙雕地圖｜三十件世界遺產的互動長卷</title>
+<meta name="description" content="以澳門真實海岸線為基礎的雕刻紙地圖：22 座建築與 8 個廣場前地立成紙雕，滾動讀四百年，自由探索、篩選、規劃步行路線，並附資料分析。">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23EFE6D3'/%3E%3Crect x='5' y='5' width='22' height='22' fill='%23B8402C' stroke='%2323201C' stroke-width='2'/%3E%3Ctext x='16' y='22' font-size='14' text-anchor='middle' fill='%23F7F1E1' font-family='serif'%3E澳%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<div id="pcdefs" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="brand"><span class="seal">澳</span>澳門歷史城區<em>Historic Centre of Macao</em></div>
+  <button class="burger" id="burger" aria-label="開啟導覽" aria-expanded="false">☰</button>
+  <nav id="navlinks">
+    <a href="#story" data-sec="story">序章</a>
+    <a href="#map" data-sec="map">地圖探索</a>
+    <a href="#routes" data-sec="routes">步行路線</a>
+    <a href="#analysis" data-sec="analysis">資料分析</a>
+    <a href="#visit" data-sec="visit">參觀須知</a>
+  </nav>
+  <button class="sound-btn" id="soundBtn" aria-pressed="true" title="開關全部聲音"><span class="dot"></span><span class="t">聲音 ON</span></button>
+</header>
+
+<main>
+  <!-- 敘事長卷 -->
+  <section class="story-wrap" id="story">
+    <div class="story-stage">
+      <div class="stage" id="storyStage" tabindex="0" aria-label="澳門紙雕地圖（敘事）"></div>
+      <div class="scroll-cue" id="scrollCue"><span>向下滾動</span><i></i></div>
+    </div>
+    <div class="story-steps" id="storySteps"></div>
+  </section>
+
+  <!-- 探索器 -->
+  <section class="band" id="map">
+    <div class="band-head reveal">
+      <span class="num">02</span>
+      <div>
+        <h2>地圖探索器</h2>
+        <span class="sub">THE ENGRAVED MAP · 30 COMPONENTS</span>
+      </div>
+      <p class="lede">拖曳平移、滾輪縮放、點任何一件紙雕。右邊的控制台會即時改變地圖的立體傾角、紙雕高度、景深、光照與圖層——全部作用在同一張真實海岸線的地圖上。</p>
+    </div>
+
+    <div class="explorer">
+      <!-- 左：控制台 -->
+      <div class="panel reveal" id="ctrlPanel">
+        <h3>控制台 <span class="tag">LIVE</span></h3>
+        <div class="body">
+          <div class="ctrl">
+            <label for="cZoom">縮放 <b id="vZoom">2.50×</b></label>
+            <input type="range" id="cZoom" min="0.6" max="5.5" step="0.05" value="2.5">
+          </div>
+          <div class="ctrl">
+            <label for="cTilt">立體傾角 <b id="vTilt">54°</b></label>
+            <input type="range" id="cTilt" min="14" max="74" step="1" value="54">
+          </div>
+          <div class="ctrl">
+            <label for="cPop">紙雕高度 <b id="vPop">1.00×</b></label>
+            <input type="range" id="cPop" min="0.35" max="1.8" step="0.05" value="1">
+          </div>
+          <div class="ctrl">
+            <label for="cBlur">移軸景深 <b id="vBlur">1.00</b></label>
+            <input type="range" id="cBlur" min="0" max="2" step="0.05" value="1">
+          </div>
+          <div class="ctrl">
+            <label for="cLight">光照方位 <b id="vLight">135°</b></label>
+            <input type="range" id="cLight" min="0" max="360" step="5" value="135">
+          </div>
+          <div class="ctrl">
+            <label for="cRot">地圖旋轉 <b id="vRot">0°</b></label>
+            <input type="range" id="cRot" min="-45" max="45" step="1" value="0">
+          </div>
+          <div class="ctrl">
+            <label for="cEra">年代上限 <b id="vEra">全部</b></label>
+            <input type="range" id="cEra" min="1488" max="2005" step="1" value="2005">
+          </div>
+          <div class="ctrl">
+            <label for="cLabel">標籤密度</label>
+            <select id="cLabel">
+              <option value="auto">自動（縮放時出現）</option>
+              <option value="all">全部顯示</option>
+              <option value="none">隱藏</option>
+            </select>
+          </div>
+          <div class="ctrl">
+            <label for="cMood">時段光色</label>
+            <select id="cMood">
+              <option value="day">正午 · 暖琥珀影</option>
+              <option value="dusk">黃昏 · 赭紅長影</option>
+              <option value="night">夜 · 靛藍短影</option>
+            </select>
+          </div>
+          <div class="ctrl">
+            <label>圖層</label>
+            <div class="chips" id="layerChips">
+              <button class="chip" data-layer="grat" aria-pressed="true"><i style="background:#7A6E5F"></i>經緯網</button>
+              <button class="chip" data-layer="parish" aria-pressed="false"><i style="background:#8A7F6C"></i>堂區界</button>
+              <button class="chip" data-layer="hull" aria-pressed="false"><i style="background:#EDBD2E"></i>遺產群集</button>
+              <button class="chip" data-layer="squares" aria-pressed="true"><i style="background:#C98A3C"></i>廣場鋪地</button>
+              <button class="chip" data-layer="city" aria-pressed="true"><i style="background:#8C8577"></i>城市肌理</button>
+            </div>
+          </div>
+          <div class="ctrl">
+            <label>類別篩選</label>
+            <div class="chips" id="catChips"></div>
+          </div>
+          <div class="ctrl">
+            <label for="cSearch">搜尋遺產點</label>
+            <input class="txt" id="cSearch" type="search" placeholder="輸入名稱、葡文或年份…" autocomplete="off">
+          </div>
+          <div class="btnrow">
+            <button class="btn" id="bReset">重置</button>
+            <button class="btn" id="bRandom">隨機一件</button>
+            <button class="btn solid" id="bExport">匯出 SVG</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 中：地圖 -->
+      <div>
+        <div class="map-shell reveal">
+          <div class="stage" id="mapStage" tabindex="0" aria-label="澳門紙雕地圖（可拖曳縮放）"></div>
+          <div class="map-hint">拖曳平移 · 滾輪縮放 · 點紙雕看詳情</div>
+          <div class="map-hud">
+            <svg class="compass" viewBox="0 0 62 62" aria-hidden="true">
+              <circle cx="31" cy="31" r="27" fill="#F7F1E1" stroke="#23201C" stroke-width="1.6"/>
+              <circle cx="31" cy="31" r="21" fill="none" stroke="#C9B995" stroke-width="1" stroke-dasharray="2 4"/>
+              <path d="M31 7L36 31L31 55L26 31Z" fill="#B8402C" stroke="#23201C" stroke-width="1.3"/>
+              <path d="M7 31L31 26L55 31L31 36Z" fill="#EFE6D3" stroke="#23201C" stroke-width="1.2"/>
+              <text x="31" y="6" text-anchor="middle" font-family="Caslon,serif" font-size="8" fill="#23201C">N</text>
+            </svg>
+            <div class="scalebar"><span id="scaleTxt">200 米</span><div class="bar" id="scaleBar" style="width:80px"></div></div>
+          </div>
+          <div class="zoomers">
+            <button id="zIn" aria-label="放大">+</button>
+            <button id="zOut" aria-label="縮小">−</button>
+            <button id="zFit" aria-label="回到全景" style="font-size:12px">⤢</button>
+          </div>
+        </div>
+
+        <div class="panel reveal" style="margin-top:14px">
+          <h3>遺產點清單 <span class="tag plain" id="listCount">30 / 30</span></h3>
+          <div class="sitelist" id="siteList"></div>
+        </div>
+      </div>
+
+      <!-- 右：詳情 -->
+      <div class="detail-col">
+        <div class="panel detail reveal" id="detail">
+          <h3>文物點 <span class="tag" id="detailNo">—</span></h3>
+          <div id="detailBody">
+            <div class="empty">
+              <div class="marker-note">點一件紙雕</div>
+              地圖上任何一件立起的紙雕，或左邊清單中的一列，都會在這裏展開它的年代、看點與一個數字。
+            </div>
+          </div>
+        </div>
+        <div class="panel reveal" style="margin-top:14px">
+          <h3>我在看甚麼</h3>
+          <div class="body" style="font-size:13.5px;line-height:1.85;color:var(--ink-2);font-family:var(--f-hei)">
+            <p style="margin:0 0 9px"><b style="color:var(--terracotta)">地圖層</b>：海岸線、堂區界與經緯網取自 OpenStreetMap 真實幾何；海面是四道與海岸平行的雕刻線，陸地是 45° 排線。</p>
+            <p style="margin:0"><b style="color:var(--terracotta)">紙雕層</b>：22 座建築各自是一張印好、剪下、沿鉸鏈立起的卡；8 個廣場前地則印在地面上，是葡式碎石波浪鋪裝。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 路線 -->
+  <section class="band deep" id="routes">
+    <div class="band-head reveal">
+      <span class="num">03</span>
+      <div><h2>三條步行路線</h2><span class="sub">WALKING ROUTES · DISTANCE COMPUTED</span></div>
+      <p class="lede">距離由 30 個遺產點的真實座標逐段計算（大圓距離），再乘 1.25 的街道繞行係數估算實際步程。按任何一條，路線會以墨線在地圖上逐段畫出。</p>
+    </div>
+    <div class="routes" id="routeCards"></div>
+    <div class="panel reveal" style="margin-top:18px">
+      <h3>路線步驟 <span class="tag plain" id="routeName">尚未選擇</span></h3>
+      <div class="body" id="routeSteps" style="font-family:var(--f-hei);font-size:13.5px;color:var(--ink-3)">
+        選一條路線，這裏會列出每一段的方向與距離。
+      </div>
+    </div>
+  </section>
+
+  <!-- 分析 -->
+  <section class="band cool" id="analysis">
+    <div class="band-head reveal">
+      <span class="num">04</span>
+      <div><h2>資料分析</h2><span class="sub">WHAT THE THIRTY POINTS SAY</span></div>
+      <p class="lede">把 30 個遺產點當成一份資料集：類別、年代、文化來源、空間密度與城市生長。所有數字由本頁資料即時計算，或註明出處。</p>
+    </div>
+
+    <div class="kpis reveal" id="kpis"></div>
+
+    <div class="an-grid">
+      <div class="an c5 reveal"><span class="tag">FIG. A</span><h3>三十件遺產的構成</h3>
+        <p class="cap">22 座建築 + 8 個廣場前地。教堂是最大的一類，但廣場才是把它們縫成「城區」的東西。</p>
+        <div id="chCats"></div>
+        <div class="find" id="findCats"></div>
+      </div>
+      <div class="an c7 reveal"><span class="tag">FIG. B</span><h3>四百年的建造時間軸</h3>
+        <p class="cap">每一枝是一個建築的創建或落成年份，顏色對應類別。滑過看名稱。</p>
+        <div id="chEra"></div>
+        <div class="find" id="findEra"></div>
+      </div>
+      <div class="an c4 reveal"><span class="tag">FIG. C</span><h3>中式、西式、還是合璧？</h3>
+        <p class="cap">按建築語言分類 22 座建築：中式傳統、西式、以及同一棟裏兩者並存。</p>
+        <div id="chFusion"></div>
+        <div class="find" id="findFusion"></div>
+      </div>
+      <div class="an c4 reveal"><span class="tag">FIG. D</span><h3>任兩點之間有多遠</h3>
+        <p class="cap">435 對遺產點的直線距離分佈。</p>
+        <div id="chReach"></div>
+        <div class="find" id="findReach"></div>
+      </div>
+      <div class="an c4 reveal"><span class="tag">FIG. E</span><h3>核心區有多大</h3>
+        <p class="cap">四個面積按真實比例嵌套：全澳 → 半島 → 緩衝範圍 → 核心區。</p>
+        <div id="chNest"></div>
+        <div class="find" id="findNest"></div>
+      </div>
+      <div class="an c7 reveal"><span class="tag">FIG. F</span><h3>城市在長大，城區沒有</h3>
+        <p class="cap">澳門陸地面積 1912–2024。黃色帶是世遺核心區 0.16 km²——一百多年間填海把城市放大了近三倍，但那 0.16 平方公里始終是同一批街道。</p>
+        <div id="chLand"></div>
+        <div class="find" id="findLand"></div>
+      </div>
+      <div class="an c5 reveal"><span class="tag">FIG. G</span><h3>為甚麼炮台都在山上</h3>
+        <p class="cap">半島的三個制高點：導航、射界與信仰各佔一個山頭。</p>
+        <div id="chHills"></div>
+        <div class="find">東望洋山 <b>90 米</b> 是半島最高點，1865 年的燈塔在此為進入珠江口的船隻定位；大炮台 <b>52 米</b> 控制內港與城北；媽閣山則把廟宇放在航海者最先看見的位置。<span style="color:var(--ink-3)">（媽閣山高度為約值）</span></div>
+      </div>
+      <div class="an c12 reveal"><span class="tag">FIG. H</span><h3>我的判讀：這處世遺真正稀有的地方</h3>
+        <div class="find" style="border:0;padding-top:4px;font-size:14.5px;line-height:1.95" id="findMain"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 參觀須知 -->
+  <section class="band" id="visit">
+    <div class="band-head reveal">
+      <span class="num">05</span>
+      <div><h2>參觀須知</h2><span class="sub">BEFORE YOU WALK</span></div>
+      <p class="lede">城區是活的街區，不是封閉景區：大部分街道與廣場全日開放，個別建築有開放時間與門票。以下為規劃建議，實際以各點公佈為準。</p>
+    </div>
+    <div class="an-grid">
+      <div class="an c4 reveal"><span class="tag">TIP 01</span><h3>怎樣走最順</h3>
+        <p class="cap" style="font-size:13.5px;line-height:1.9;color:var(--ink-2)">由南向北：媽閣廟 → 亞婆井 → 崗頂 → 議事亭 → 大三巴 → 白鴿巢。全程斜路與石階多，穿好走的鞋；夏季午後炎熱，建議早上八時前或傍晚出發。</p>
+      </div>
+      <div class="an c4 reveal"><span class="tag">TIP 02</span><h3>要留意的開放差異</h3>
+        <p class="cap" style="font-size:13.5px;line-height:1.9;color:var(--ink-2)">教堂在彌撒時段謝絕參觀；鄭家大屋、盧家大屋、崗頂劇院、何東圖書館各有開放日與休館日；東望洋燈塔內部只在特定日子開放。出發前查文化局與旅遊局公佈。</p>
+      </div>
+      <div class="an c4 reveal"><span class="tag">TIP 03</span><h3>怎樣讀懂「中西合璧」</h3>
+        <p class="cap" style="font-size:13.5px;line-height:1.9;color:var(--ink-2)">不要只看立面。看大三巴第三層的牡丹與菊花、盧家大屋的滿洲窗、鄭家大屋的西式拱窗配中式天井、雪地殿教堂裏的中式雲紋壁畫——細節才是證據。</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="cols">
+    <div>
+      <h3>關於這頁</h3>
+      <ul>
+        <li>30 個遺產點名單與分類依澳門文化局《澳門歷史城區》文物點介紹。</li>
+        <li>座標取自 OpenStreetMap（Nominatim），海岸線取自 OSM <code>natural=coastline</code>，經簡化後以雕刻線重繪。</li>
+        <li>所有紙雕、圖表、紋理與聲音皆以程式繪製／合成，沒有使用照片或外部圖片。</li>
+        <li>海岸線經簡化，只作示意；步行距離為直線距離乘以繞行係數的估算。</li>
+      </ul>
+    </div>
+    <div>
+      <h3>資料來源</h3>
+      <ul id="srcList"></ul>
+    </div>
+    <div>
+      <h3>操作</h3>
+      <ul>
+        <li>地圖：拖曳平移、滾輪或雙指縮放、方向鍵移動、+ / − 縮放。</li>
+        <li>控制台：傾角、紙雕高度、景深、光照、旋轉、年代、標籤、時段、圖層、類別。</li>
+        <li>聲音：頂部「聲音」掣一次關閉全部聲響。</li>
+        <li>匯出：把目前圖層與路線狀態的地圖存成 SVG。</li>
+      </ul>
+    </div>
+  </div>
+  <div class="fine">
+    澳門歷史城區 · 2005 年列入《世界遺產名錄》（ref. 1110）· 中國第 31 處世界遺產<br>
+    地圖資料 © OpenStreetMap 貢獻者（ODbL）· 字體：Libre Caslon / Special Elite / Permanent Marker / Anton / Noto Serif TC（SIL OFL）
+  </div>
+</footer>
+
+<script src="assets/js/geo.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/paper.js"></script>
+<script src="assets/js/map.js"></script>
+<script src="assets/js/audio.js"></script>
+<script src="assets/js/charts.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
